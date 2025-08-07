@@ -84,9 +84,8 @@ public class UseJavaUtilBase64 extends Recipe {
 
                 c = (J.CompilationUnit) new ChangeType(sunPackage + ".BASE64Encoder", "java.util.Base64$Encoder", true)
                         .getVisitor().visitNonNull(c, ctx);
-                c = (J.CompilationUnit) new ChangeType(sunPackage + ".BASE64Decoder", "java.util.Base64$Decoder", true)
+                return (J.CompilationUnit) new ChangeType(sunPackage + ".BASE64Decoder", "java.util.Base64$Decoder", true)
                         .getVisitor().visitNonNull(c, ctx);
-                return c;
             }
 
             @Override
@@ -124,7 +123,7 @@ public class UseJavaUtilBase64 extends Recipe {
                     // noinspection Convert2MethodRef
                     JavaTemplate.Builder encoderTemplate = useMimeCoder ?
                             Semantics.expression(this, "getMimeEncoder", () -> Base64.getMimeEncoder()) :
-                            Semantics.expression(this, "getEncoder", () -> Base64.getEncoder());
+                            Semantics.expression(this, "getEncoder", Base64::getEncoder);
                     return encoderTemplate
                             .build()
                             .apply(updateCursor(c), c.getCoordinates().replace());
